@@ -1,0 +1,5 @@
+# Fichiers ignorés par git copiés dans chaque nouveau worktree (Orca, Worktrunk).
+# Chemins littéraux uniquement : Orca ignore les lignes avec *, ? ou !.
+.env.local
+data/import.json
+node_modules

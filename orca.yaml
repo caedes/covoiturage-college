@@ -1,0 +1,7 @@
+# Configuration Orca du dépôt.
+# Dossiers ignorés par git partagés par lien symbolique avec le dépôt principal,
+# dans chaque worktree créé par Orca. Les fichiers copiés sont dans .worktreeinclude.
+worktree:
+  sharedDirectories:
+    - .netlify
+    - .superpowers
