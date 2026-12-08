@@ -22,6 +22,14 @@ npm run test:rules   # règles Firestore contre l'émulateur (Java requis)
 npm run test:e2e     # tests de non-régression Playwright (Java requis)
 ```
 
+## Worktrees
+
+Un worktree créé par Orca est prêt à l'emploi : Orca y copie les fichiers listés dans
+`.worktreeinclude` (`.env.local`, `data/import.json`, `node_modules`) et lie par lien
+symbolique les dossiers de `worktree.sharedDirectories` dans `orca.yaml` (`.netlify`,
+`.superpowers`). Une entrée doit être ignorée par git et écrite en chemin littéral, sans
+motif. Worktrunk lit le même `.worktreeinclude` avec `wt step copy-ignored`.
+
 ## Architecture
 
 - **Socle** — React 19 sur Vite 8, TypeScript en mode strict.
