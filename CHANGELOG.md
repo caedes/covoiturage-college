@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/caedes/covoiturage-college/compare/v1.7.0...v1.8.0) (2026-12-16)
+
+
+### Nouveautés
+
+* écran dédié aux comptes enfants ([#29](https://github.com/caedes/covoiturage-college/issues/29)) ([f354617](https://github.com/caedes/covoiturage-college/commit/f354617b2ab63e35331a9b488b1eb6a73b967793))
+
 ## [1.7.0](https://github.com/caedes/covoiturage-college/compare/v1.6.0...v1.7.0) (2026-11-26)
 
 
