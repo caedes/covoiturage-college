@@ -83,11 +83,12 @@ motif. Worktrunk lit le même `.worktreeinclude` avec `wt step copy-ignored`.
 - **Planning** — `src/planning/` calcule la semaine en fonctions pures, sans React ni
   Firebase : `buildWeek` assemble les jours, les trajets Aller et Retour, les offres de
   permanence, les statuts et le récapitulatif. Le domaine ne manipule que des chaînes
-  `AAAA-MM-JJ` et `HH:MM` ; `parisToday` (`src/planning/dates.ts`) est la seule lecture de
+  `AAAA-MM-JJ` et `HH:MM` ; `parisToday` et `parisTime` (`src/planning/dates.ts`) sont les seules lectures de
   l'horloge du projet, partagée avec le script d'import. Le calendrier des vacances
   (`holidays.ts`) se met à jour chaque année avec l'import.
-  `PlanningPage` (`src/components/pages/`) est le seul composant qui lit le port
-  `PlanningRepository` (`src/planning/ports.ts`) et appelle `buildWeek` ; le port et
+  `PlanningPage` et `ChildPage` (`src/components/pages/`) sont les seuls composants qui
+  lisent le port `PlanningRepository` (`src/planning/ports.ts`) ; `buildWeek` est appelé par
+  `PlanningPage` et par `src/planning/childView.ts` ; le port et
   l'horloge sont injectés par `PlanningProvider`, comme les ports d'authentification.
   Les tests passent par `renderRoute(path, { planning, now })` et les faux de
   `src/test/fakePlanning.ts`.

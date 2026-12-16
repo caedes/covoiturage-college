@@ -15,7 +15,7 @@ les données de production. Spec : `docs/superpowers/specs/2026-10-02-tests-non-
   adresse, aucun vrai horaire d'enfant : le dépôt est public. Adresses en `@exemple.fr`.
 - **Date figée** : `page.clock.setFixedTime(MONDAY)` (`e2e/support/session.ts`) avant toute
   navigation. Jamais `page.clock.install`, qui figerait les minuteries de Firestore.
-- **Connexion** par `signInAs(page, email)`, avec l'adresse d'un parent du jeu fictif.
+- **Connexion** par `signInAs(page, email)`, avec l'adresse d'un membre du jeu fictif (parent ou enfant).
 - **Sélecteurs accessibles** : `getByRole` et noms accessibles, comme les tests Vitest.
   Seule la page de connexion de l'émulateur se pilote par ses identifiants.
 - **Prouver qu'il sait échouer** : avant de commiter un TNR sur un comportement qui existe
