@@ -4,8 +4,8 @@ Issue #14.
 
 ## Intention
 
-Oscar reçoit un smartphone à Noël : il est le dernier des enfants du covoiturage à en
-avoir un. Chaque enfant a un compte Gmail. Quand il se connecte avec, il doit savoir
+Le dernier enfant du covoiturage à ne pas avoir de smartphone en reçoit un à Noël.
+Chaque enfant a un compte Gmail. Quand il se connecte avec, il doit savoir
 d'un coup d'œil **qui l'emmène le matin**, puis **qui vient le chercher le soir, à quelle
 heure et où**. Il ne fait rien d'autre que se connecter : l'écran est statique, en
 lecture seule.
@@ -24,7 +24,7 @@ Le propriétaire a demandé une proposition d'écran à valider d'abord. La maqu
   (`viewerCanDrive` faux, tableau « Droits d'affichage » de la spec du planning). La spec
   du planning listait l'écran enfant en hors périmètre.
 - **Aucun enfant n'a encore d'e-mail dans les données réelles.** Le propriétaire ajoutera
-  celui d'Oscar et lancera l'import lui-même (l'agent ne touche jamais la production).
+  celui de l'enfant concerné et lancera l'import lui-même (l'agent ne touche jamais la production).
 
 ## Objectifs, non-objectifs, anti-objectifs
 
@@ -207,9 +207,9 @@ Précisions (choix de l'agent) :
 
 - Commit `feat` : version mineure à la prochaine release.
 - **Pas de `rules:deploy`** : aucune lecture ni écriture Firestore nouvelle.
-- **Actions du propriétaire, hors dépôt** : ajouter l'`email` d'Oscar (et des autres
+- **Actions du propriétaire, hors dépôt** : ajouter l'`email` de l'enfant concerné (et des autres
   enfants qui le souhaitent) dans `data/import.json`, puis lancer l'import. Ensuite,
-  vérifier sur le téléphone d'Oscar. À faire avant Noël.
+  vérifier sur son téléphone. À faire avant Noël.
 
 ## Laissé au constructeur
 

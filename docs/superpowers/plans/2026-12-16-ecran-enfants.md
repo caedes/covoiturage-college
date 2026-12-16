@@ -294,10 +294,10 @@ GH_TOKEN=$(gh auth token --user "$OWNER") gh pr create --base main \
   --title "feat: écran dédié aux comptes enfants" --body-file <corps>
 ```
 
-  Le corps, en français, contient la ligne `Closes #14`. Cette ligne est ce qui ferme l'issue à la fusion dans `main`. Il contient aussi un résumé de l'écran (le prochain jour utile, la bascule 1 h après le retour, les deux cartes, l'absence affichée), un lien vers la spec et le plan, la mention « aucun `rules:deploy` » et l'action du propriétaire (ajouter l'e-mail d'Oscar, puis lancer l'import).
+  Le corps, en français, contient la ligne `Closes #14`. Cette ligne est ce qui ferme l'issue à la fusion dans `main`. Il contient aussi un résumé de l'écran (le prochain jour utile, la bascule 1 h après le retour, les deux cartes, l'absence affichée), un lien vers la spec et le plan, la mention « aucun `rules:deploy` » et l'action du propriétaire (ajouter l'e-mail de l'enfant concerné, puis lancer l'import).
 - [ ] **Step 4 : vérifier le lien avec l'issue.** `GH_TOKEN=… gh pr view --json closingIssuesReferences --jq '.closingIssuesReferences[].number'`. Attendu : `14`.
 - [ ] **Step 5 : ne pas fusionner.** La fusion revient au propriétaire.
 
 ## Après le plan (hors dépôt, propriétaire)
 
-Ajouter l'`email` d'Oscar dans `data/import.json`, lancer l'import, puis vérifier sur son téléphone avant Noël. Aucun `rules:deploy`.
+Ajouter l'`email` de l'enfant concerné dans `data/import.json`, lancer l'import, puis vérifier sur son téléphone avant Noël. Aucun `rules:deploy`.
