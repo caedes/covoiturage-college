@@ -1,6 +1,6 @@
 import type { RouteObject } from 'react-router'
 import { AuthGate } from '../auth/AuthGate'
-import { PlanningPage } from '../components/pages/PlanningPage'
+import { HomePage } from '../components/pages/HomePage'
 import { Layout } from './Layout'
 import { NotFound } from './NotFound'
 
@@ -11,7 +11,7 @@ export const routes: RouteObject[] = [
       {
         element: <Layout />,
         children: [
-          { path: '/', element: <PlanningPage /> },
+          { path: '/', element: <HomePage /> },
           { path: '*', element: <NotFound /> },
         ],
       },

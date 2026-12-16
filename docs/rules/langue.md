@@ -19,3 +19,5 @@ pull request) s'emploient tels quels dans un texte français.
 L'interface **vouvoie** : « Vérifiez votre connexion », « Paul a pris ce trajet juste avant
 vous ». C'est le registre attendu d'une application, et il vaut pour tous les textes
 affichés, y compris les messages d'erreur. Décision du propriétaire du projet, 2026-09-27.
+Exception : l'écran des comptes enfants tutoie (spec 2026-12-16-ecran-enfants), décision du
+propriétaire.

@@ -1,7 +1,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent, { type UserEvent } from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { defaultUid, member } from '../../test/fakeAuth'
+import { defaultUid } from '../../test/fakeAuth'
 import { planning } from '../../test/fakePlanning'
 import { carpool } from '../../test/planningFixtures'
 import { renderRoute } from '../../test/renderRoute'
@@ -150,11 +150,6 @@ describe('actions de conducteur', () => {
     const user = userEvent.setup()
     await renderRoute('/')
     await user.click(screen.getByRole('button', { name: /^lundi 28/ }))
-    expect(within(aller()).queryByRole('button')).toBeNull()
-  })
-
-  it("n'offre aucune action à un compte enfant", async () => {
-    await renderRoute('/', { auth: member({ role: 'child', childId: 'basile', childIds: [] }) })
     expect(within(aller()).queryByRole('button')).toBeNull()
   })
 

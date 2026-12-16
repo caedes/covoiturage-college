@@ -5,6 +5,7 @@ import {
   displayedMonday,
   initialDay,
   mondayOf,
+  parisTime,
   parisToday,
   schoolDays,
   weekdayOf,
@@ -110,5 +111,17 @@ describe('semaine affichée', () => {
   it("sélectionne aujourd'hui en semaine, et le lundi qui arrive le week-end", () => {
     expect(initialDay('2026-09-30')).toBe('2026-09-30')
     expect(initialDay('2026-10-04')).toBe('2026-10-05')
+  })
+})
+
+describe('parisTime', () => {
+  it("rend l'heure de Paris en été", () => {
+    expect(parisTime(new Date('2026-09-30T05:40:00Z'))).toBe('07:40')
+  })
+  it("rend l'heure de Paris en hiver", () => {
+    expect(parisTime(new Date('2026-12-16T16:15:00Z'))).toBe('17:15')
+  })
+  it('écrit minuit 00:00, jamais 24:00', () => {
+    expect(parisTime(new Date('2026-12-16T23:00:00Z'))).toBe('00:00')
   })
 })

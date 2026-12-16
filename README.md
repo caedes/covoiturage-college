@@ -5,7 +5,8 @@ Ce dépôt contient le socle technique (routage, layout accessible et harnais de
 et le planning de la semaine. Les parents peuvent prendre, reprendre et annuler un
 trajet. Ils règlent aussi la présence, les trajets et la permanence de leurs propres
 enfants, ainsi que les horaires d'entrée et de sortie modifiés d'un jour donné,
-choisis parmi les sonneries du collège.
+choisis parmi les sonneries du collège. Les comptes enfants ont un écran en lecture seule
+du prochain trajet, matin et soir.
 
 ## Commandes
 

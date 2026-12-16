@@ -1,10 +1,18 @@
-import type { IsoDate, Weekday, WeekType } from './types'
+import type { IsoDate, Time, Weekday, WeekType } from './types'
 
 const PARIS_DATE = new Intl.DateTimeFormat('en-CA', {
   timeZone: 'Europe/Paris',
   year: 'numeric',
   month: '2-digit',
   day: '2-digit',
+})
+
+/** Read only through `parisTime`: `h23` keeps midnight as `00`, never `24`. */
+const PARIS_TIME = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Paris',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
 })
 
 const WEEKDAYS: Weekday[] = ['mon', 'tue', 'wed', 'thu', 'fri']
@@ -19,6 +27,11 @@ const REFERENCE_B_MONDAY = '2026-09-21'
  */
 export function parisToday(now: Date): IsoDate {
   return PARIS_DATE.format(now)
+}
+
+/** The time in Paris as `HH:MM` (24 h), the counterpart of `parisToday` for the clock. */
+export function parisTime(now: Date): Time {
+  return PARIS_TIME.format(now)
 }
 
 /** Midnight UTC of the date: arithmetic in UTC never meets a daylight-saving shift. */

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isHoliday, ZONE_A_2026_2027 } from './holidays'
+import { isHoliday, isSchoolDay, nextSchoolDay, ZONE_A_2026_2027 } from './holidays'
 
 describe('isHoliday', () => {
   it.each([
@@ -23,5 +23,29 @@ describe('isHoliday', () => {
     ['2026-09-28', false, 'jour de classe ordinaire'],
   ])('%s → %s (%s)', (date, expected) => {
     expect(isHoliday(ZONE_A_2026_2027, date)).toBe(expected)
+  })
+})
+
+describe('isSchoolDay', () => {
+  it('écarte le week-end, les vacances et les jours fériés', () => {
+    expect(isSchoolDay(ZONE_A_2026_2027, '2026-12-16')).toBe(true)
+    expect(isSchoolDay(ZONE_A_2026_2027, '2026-12-19')).toBe(false) // samedi
+    expect(isSchoolDay(ZONE_A_2026_2027, '2026-12-21')).toBe(false) // vacances
+    expect(isSchoolDay(ZONE_A_2026_2027, '2026-11-11')).toBe(false) // férié
+  })
+})
+
+describe('nextSchoolDay', () => {
+  it('passe du vendredi au lundi', () => {
+    expect(nextSchoolDay(ZONE_A_2026_2027, '2026-10-02')).toBe('2026-10-05')
+  })
+  it('saute les vacances jusqu’à la rentrée', () => {
+    expect(nextSchoolDay(ZONE_A_2026_2027, '2026-12-18')).toBe('2027-01-04')
+  })
+  it('couvre les grandes vacances', () => {
+    expect(nextSchoolDay(ZONE_A_2026_2027, '2027-07-02')).toBe('2027-09-02')
+  })
+  it("rend null au-delà de l'horizon", () => {
+    expect(nextSchoolDay(ZONE_A_2026_2027, '2027-07-02', 30)).toBeNull()
   })
 })
