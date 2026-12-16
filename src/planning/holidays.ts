@@ -1,3 +1,4 @@
+import { addDays, weekdayOf } from './dates'
 import type { HolidayCalendar, IsoDate } from './types'
 
 /**
@@ -33,4 +34,25 @@ export function isHoliday(calendar: HolidayCalendar, date: IsoDate): boolean {
     calendar.publicHolidays.includes(date) ||
     calendar.periods.some((period) => period.from <= date && date < period.until)
   )
+}
+
+/** Whether classes run on the date: a weekday that is neither a holiday nor a public holiday. */
+export function isSchoolDay(calendar: HolidayCalendar, date: IsoDate): boolean {
+  return weekdayOf(date) !== null && !isHoliday(calendar, date)
+}
+
+/**
+ * The first school day strictly after `after`, searching at most `horizonDays` days ahead,
+ * or `null` when none falls in that window.
+ */
+export function nextSchoolDay(
+  calendar: HolidayCalendar,
+  after: IsoDate,
+  horizonDays = 70,
+): IsoDate | null {
+  for (let offset = 1; offset <= horizonDays; offset++) {
+    const date = addDays(after, offset)
+    if (isSchoolDay(calendar, date)) return date
+  }
+  return null
 }
