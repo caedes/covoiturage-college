@@ -154,12 +154,6 @@ describe('options des enfants', () => {
     ).toEqual(['Alice'])
   })
 
-  it('laisse tout en affichage seul à un compte enfant', async () => {
-    await renderRoute('/', { auth: member({ role: 'child', childId: 'basile', childIds: [] }) })
-    expect(within(region('Présence')).queryByRole('button')).toBeNull()
-    expect(screen.queryByRole('group', { name: /^Qui prend/ })).toBeNull()
-  })
-
   it('fige les options sur un jour passé', async () => {
     const user = userEvent.setup()
     await renderRoute('/', { auth: parentOf('basile') })

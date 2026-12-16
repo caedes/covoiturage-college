@@ -1,6 +1,7 @@
 import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { AuthGate } from '../auth/AuthGate'
+import { member } from '../test/fakeAuth'
 import { renderRoute } from '../test/renderRoute'
 import { routes } from './routes'
 
@@ -8,6 +9,23 @@ describe('table de routes', () => {
   it('rend le planning sur /', async () => {
     await renderRoute('/')
     expect(screen.getByRole('heading', { level: 1, name: 'Covoiturage' })).toBeInTheDocument()
+  })
+
+  it('rend le planning à un parent et l’écran enfant à un enfant sur /', async () => {
+    const parent = await renderRoute('/', { auth: member({ role: 'parent' }) })
+    expect(screen.getByRole('heading', { level: 1, name: 'Covoiturage' })).toBeInTheDocument()
+    parent.unmount()
+    await renderRoute('/', {
+      auth: member({
+        role: 'child',
+        childId: 'basile',
+        childIds: [],
+        firstName: 'Basile',
+        email: 'basile@exemple.fr',
+      }),
+    })
+    expect(screen.getByRole('heading', { level: 1, name: 'Salut Basile !' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { level: 1, name: 'Covoiturage' })).toBeNull()
   })
 
   it('rend la page 404 sur une adresse inconnue', async () => {
