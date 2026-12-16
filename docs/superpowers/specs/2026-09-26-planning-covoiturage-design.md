@@ -353,6 +353,9 @@ qu'elles visent ; `WeeklyRecap` fixé en bas.
 
 ### Droits d'affichage
 
+> La colonne « Compte enfant » est remplacée par l'écran enfant, en lecture seule : voir
+> [2026-12-16-ecran-enfants-design.md](./2026-12-16-ecran-enfants-design.md).
+
 | Élément | Parent de l'enfant | Autre parent | Compte enfant |
 | --- | --- | --- | --- |
 | Présence et son panneau | modifiable | affichage seul | affichage seul |
@@ -547,8 +550,8 @@ sans décision.
 ## Hors périmètre
 
 - Notifications : « a pris votre place » ne s'affiche que dans l'application.
-- Écran dédié aux comptes enfants : le rôle et le lien existent, avec un accès en lecture
-  seule à l'écran des parents.
+- Écran dédié aux comptes enfants : livré, voir
+  [2026-12-16-ecran-enfants-design.md](./2026-12-16-ecran-enfants-design.md).
 - Changer le lieu d'un trajet (déposer au collège le matin, par exemple).
 - Administration dans l'application, historique au-delà des deux semaines affichées.
 - Mode sombre, manifeste PWA.

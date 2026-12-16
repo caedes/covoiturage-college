@@ -7,7 +7,8 @@ Consignes pour les agents de code (Claude Code, Codex, Cursor…) travaillant su
 Covoiturage collège — application d'entraide entre parents pour organiser les trajets
 domicile ↔ collège. Le dépôt contient le socle technique, la porte d'authentification et
 le planning de la semaine. Les parents peuvent désormais prendre, reprendre et annuler un
-trajet. Ils règlent aussi la présence, les trajets et la permanence de leurs propres enfants.
+trajet. Ils règlent aussi la présence, les trajets et la permanence de leurs propres
+enfants. Un compte enfant ouvre un écran dédié, en lecture seule, qui dit qui l'emmène.
 
 ## Commandes
 
@@ -90,6 +91,12 @@ motif. Worktrunk lit le même `.worktreeinclude` avec `wt step copy-ignored`.
   l'horloge sont injectés par `PlanningProvider`, comme les ports d'authentification.
   Les tests passent par `renderRoute(path, { planning, now })` et les faux de
   `src/test/fakePlanning.ts`.
+  `HomePage` aiguille `/` selon le rôle : un parent voit `PlanningPage`, un compte enfant
+  voit `ChildPage` (écran en lecture seule, `docs/superpowers/specs/2026-12-16-ecran-enfants-design.md`).
+  `ChildPage` lit `PlanningRepository` sur `[aujourd'hui, aujourd'hui + 15 jours]`.
+  `src/planning/childView.ts` choisit le jour affiché avec `buildWeek` : le prochain jour
+  utile, avec bascule une heure après le trajet retour de l'enfant. Les textes sont dans
+  `src/lib/childLabels.ts`.
 - **Environnement** — les variables sont validées par Zod dans `src/env.ts` ; toute
   nouvelle variable passe par ce schéma plutôt que par un accès direct à `import.meta.env`. Seule
   exception : `src/firebase/app.ts` lit `import.meta.env.MODE`, que Vite remplace par une
