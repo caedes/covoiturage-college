@@ -30,7 +30,8 @@ const MONTH = new Intl.DateTimeFormat('fr-FR', {
   timeZone: 'UTC',
 })
 
-function month(date: IsoDate): string {
+/** The French month name of a date, lowercase. */
+export function month(date: IsoDate): string {
   return MONTH.format(new Date(`${date}T00:00:00Z`))
 }
 
