@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { DateRange } from '../../planning/ports'
 import { member } from '../../test/fakeAuth'
-import { planning } from '../../test/fakePlanning'
+import { failingPlanning, planning, recoveringPlanning } from '../../test/fakePlanning'
 import { carpool, childDay } from '../../test/planningFixtures'
 import { renderRoute } from '../../test/renderRoute'
 
@@ -92,6 +92,27 @@ describe('ChildPage', () => {
       ),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 1, name: 'Salut Basile !' })).toBeInTheDocument()
+  })
+
+  it('annonce un échec et permet de réessayer', async () => {
+    const user = userEvent.setup()
+    const refused = failingPlanning()
+    await renderRoute('/', { auth: child, planning: refused })
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'Impossible de charger tes trajets. Vérifie ta connexion internet, puis réessaie.',
+    )
+    await user.click(screen.getByRole('button', { name: 'Réessayer' }))
+    expect(refused.subscribeCalls()).toBe(2)
+  })
+
+  it('rétablit les trajets après un « Réessayer » réussi', async () => {
+    const user = userEvent.setup()
+    await renderRoute('/', { auth: child, planning: recoveringPlanning() })
+    expect(screen.getByRole('alert')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Réessayer' }))
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(region('Le matin')).toBeInTheDocument()
+    expect(region('Le soir')).toBeInTheDocument()
   })
 
   it('n’affiche ni onglets de semaine ni action', async () => {

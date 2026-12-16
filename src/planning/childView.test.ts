@@ -60,6 +60,21 @@ describe('childScreen', () => {
     expect(view('2026-09-30T12:15:00Z', { childDays }).date).toBe('2026-10-01')
   })
 
+  it('montre chaque jour d’une absence de plusieurs jours', () => {
+    const childDays = [
+      childDay({ date: '2026-10-01', childId: 'basile', presence: 'absent' }),
+      childDay({ date: '2026-10-02', childId: 'basile', presence: 'absent' }),
+    ]
+    expect(view('2026-09-30T12:15:00Z', { childDays })).toEqual({
+      kind: 'absent',
+      date: '2026-10-01',
+    })
+    expect(view('2026-10-01T16:45:00Z', { childDays })).toEqual({
+      kind: 'absent',
+      date: '2026-10-02',
+    })
+  })
+
   it('montre un lundi d’absence dès le vendredi soir', () => {
     const childDays = [childDay({ date: '2026-10-05', childId: 'basile', presence: 'absent' })]
     expect(view('2026-10-02T15:30:00Z', { childDays })).toEqual({
