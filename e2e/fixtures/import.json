@@ -29,6 +29,7 @@
     },
     "basile": {
       "prenom": "Basile",
+      "email": "basile@exemple.fr",
       "genre": "male",
       "couleur": 2,
       "horaires": {
